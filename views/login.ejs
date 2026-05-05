@@ -1,0 +1,22 @@
+<%- include('partials_header') %>
+<div class="card narrow">
+  <h1>تسجيل الدخول</h1>
+  <% if (error) { %><p class="error"><%= error %></p><% } %>
+  <form method="post" action="/login" class="form">
+    <label>البريد الإلكتروني</label>
+    <input type="email" name="email" required placeholder="admin@school.com">
+    <label>كلمة المرور</label>
+    <input type="password" name="password" required placeholder="admin123">
+    <button class="btn">دخول</button>
+  </form>
+  <div class="hint">
+    <p>حسابات تجريبية:</p>
+    <ul>
+      <li>admin@school.com / admin123</li>
+      <li>staff@school.com / staff123</li>
+      <li>student@school.com / student123</li>
+      <li>parent@school.com / parent123</li>
+    </ul>
+  </div>
+</div>
+<%- include('partials_footer') %>

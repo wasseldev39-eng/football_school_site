@@ -1,0 +1,17 @@
+{
+  "name": "football-school-portal",
+  "version": "1.0.0",
+  "description": "Football school website with admin, staff, students and parents portals.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^9.6.0",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "method-override": "^3.0.0"
+  }
+}

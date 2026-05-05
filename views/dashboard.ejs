@@ -1,0 +1,90 @@
+<%- include('partials_header') %>
+<h1>لوحة التحكم</h1>
+<p>مرحبا <strong><%= user.name %></strong> - نوع الحساب: <strong><%= user.role %></strong></p>
+
+<section class="grid two">
+  <div class="card">
+    <h2>الإعلانات</h2>
+    <% announcements.forEach(a => { %>
+      <div class="row"><strong><%= a.title %></strong><p><%= a.body %></p><small>الفئة: <%= a.audience %></small></div>
+    <% }) %>
+  </div>
+  <div class="card">
+    <h2>جدول التدريبات</h2>
+    <% schedules.forEach(s => { %>
+      <div class="row"><strong><%= s.title %></strong><p><%= s.day %> - <%= s.time %> | <%= s.coach %></p></div>
+    <% }) %>
+  </div>
+</section>
+
+<% if (['admin','staff'].includes(user.role)) { %>
+<section class="grid two">
+  <div class="card">
+    <h2>نشر خبر/شرح</h2>
+    <form method="post" action="/posts" class="form">
+      <input name="title" placeholder="العنوان" required>
+      <textarea name="body" placeholder="اكتب الشرح أو الخبر" required></textarea>
+      <button class="btn">نشر</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>إضافة إعلان</h2>
+    <form method="post" action="/announcements" class="form">
+      <input name="title" placeholder="عنوان الإعلان" required>
+      <textarea name="body" placeholder="نص الإعلان" required></textarea>
+      <select name="audience">
+        <option value="all">الجميع</option>
+        <option value="students">الطلاب</option>
+        <option value="parents">الأولياء</option>
+      </select>
+      <button class="btn">حفظ</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>إضافة لاعب</h2>
+    <form method="post" action="/players" class="form">
+      <input name="name" placeholder="اسم اللاعب" required>
+      <input name="age" type="number" placeholder="العمر" required>
+      <input name="level" placeholder="المستوى" required>
+      <input name="parent_name" placeholder="اسم الولي">
+      <input name="phone" placeholder="الهاتف">
+      <textarea name="notes" placeholder="ملاحظات"></textarea>
+      <button class="btn">إضافة</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>إضافة حصة تدريب</h2>
+    <form method="post" action="/schedules" class="form">
+      <input name="title" placeholder="عنوان الحصة" required>
+      <input name="day" placeholder="اليوم" required>
+      <input name="time" placeholder="الوقت" required>
+      <input name="coach" placeholder="المدرب" required>
+      <button class="btn">إضافة</button>
+    </form>
+  </div>
+</section>
+
+<div class="card">
+  <h2>قائمة اللاعبين</h2>
+  <table><tr><th>الاسم</th><th>العمر</th><th>المستوى</th><th>الولي</th><th>الهاتف</th></tr>
+  <% players.forEach(p => { %><tr><td><%= p.name %></td><td><%= p.age %></td><td><%= p.level %></td><td><%= p.parent_name %></td><td><%= p.phone %></td></tr><% }) %>
+  </table>
+</div>
+<% } %>
+
+<% if (user.role === 'admin') { %>
+<div class="card">
+  <h2>إضافة مستخدم</h2>
+  <form method="post" action="/users" class="form inline-form">
+    <input name="name" placeholder="الاسم" required>
+    <input type="email" name="email" placeholder="البريد" required>
+    <input name="password" placeholder="كلمة المرور" required>
+    <select name="role"><option value="staff">مسؤول</option><option value="student">طالب</option><option value="parent">ولي</option><option value="admin">أدمن</option></select>
+    <button class="btn">إضافة</button>
+  </form>
+  <table><tr><th>الاسم</th><th>البريد</th><th>الدور</th></tr>
+  <% users.forEach(u => { %><tr><td><%= u.name %></td><td><%= u.email %></td><td><%= u.role %></td></tr><% }) %>
+  </table>
+</div>
+<% } %>
+<%- include('partials_footer') %>

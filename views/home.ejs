@@ -1,0 +1,28 @@
+<%- include('partials_header') %>
+<section class="hero">
+  <div>
+    <h1>منصة مدرسة كرة القدم</h1>
+    <p>إدارة اللاعبين، نشر الأخبار، متابعة الحصص، وتوفير دخول خاص للأدمن والمسؤولين والطلاب والأولياء.</p>
+    <a class="btn" href="/login">تسجيل الدخول</a>
+  </div>
+</section>
+
+<section class="grid two">
+  <div class="card">
+    <h2>آخر الأخبار</h2>
+    <% posts.forEach(post => { %>
+      <article class="post">
+        <h3><%= post.title %></h3>
+        <p><%= post.body %></p>
+        <small>بواسطة <%= post.author || 'الإدارة' %> - <%= post.created_at %></small>
+      </article>
+    <% }) %>
+  </div>
+  <div class="card">
+    <h2>الحصص القادمة</h2>
+    <% schedules.forEach(item => { %>
+      <p><strong><%= item.title %></strong><br><%= item.day %> - <%= item.time %> | المدرب: <%= item.coach %></p>
+    <% }) %>
+  </div>
+</section>
+<%- include('partials_footer') %>

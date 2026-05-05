@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مدرسة كرة القدم</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">⚽ مدرسة كرة القدم</a>
+  <nav>
+    <a href="/">الرئيسية</a>
+    <% if (user) { %>
+      <a href="/dashboard">لوحة التحكم</a>
+      <form method="post" action="/logout" class="inline"><button>خروج</button></form>
+    <% } else { %>
+      <a href="/login">دخول</a>
+    <% } %>
+  </nav>
+</header>
+<main class="container">
